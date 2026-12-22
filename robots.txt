@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://methstreamslive.pro/sitemap.xml
+Sitemap: https://methstreamsv2.mom/sitemap.xml
