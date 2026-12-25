@@ -17,6 +17,14 @@
     year: "numeric"
   });
 
+  var tileFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+
   var numericFmt = new Intl.DateTimeFormat("en-US", {
     timeZone: TZ,
     year: "numeric",
@@ -113,7 +121,11 @@
       date: document.getElementById("et-clock-date"),
       abbr: document.getElementById("et-clock-abbr"),
       offset: document.getElementById("et-clock-offset"),
-      day: document.getElementById("et-clock-day")
+      day: document.getElementById("et-clock-day"),
+      calWeekday: document.getElementById("et-cal-weekday"),
+      calDay: document.getElementById("et-cal-day"),
+      calMonth: document.getElementById("et-cal-month"),
+      calYear: document.getElementById("et-cal-year")
     };
     return !!(els && els.hms && els.date);
   }
@@ -162,6 +174,14 @@
 
     if (els.abbr) els.abbr.textContent = readAbbr(now);
     if (els.offset) els.offset.textContent = readOffset(now) || "Eastern Time";
+
+    if (els.calWeekday || els.calDay || els.calMonth || els.calYear) {
+      var tile = partsMap(tileFmt, now);
+      if (els.calWeekday) els.calWeekday.textContent = tile.weekday || "---";
+      if (els.calDay) els.calDay.textContent = tile.day || "--";
+      if (els.calMonth) els.calMonth.textContent = tile.month || "---";
+      if (els.calYear) els.calYear.textContent = tile.year || "----";
+    }
 
     if (els.day) {
       var year = Number(numeric.year);

@@ -1,4 +1,4 @@
-/* Live Eastern Time clock on the homepage */
+/* Live Eastern Time calendar + clock on the homepage */
 
 .et-clock-section {
   max-width: 1200px;
@@ -9,25 +9,36 @@
 .et-clock-card {
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 5vw, 54px) clamp(18px, 4vw, 48px);
-  text-align: center;
+  padding: 20px;
   background:
-    radial-gradient(circle at 15% 0%, rgba(78, 205, 196, 0.22), transparent 42%),
-    radial-gradient(circle at 85% 100%, rgba(0, 122, 255, 0.16), transparent 46%),
-    linear-gradient(135deg, #0a232c 0%, #123f4c 52%, #0a232c 100%);
-  border: 1px solid rgba(78, 205, 196, 0.34);
+    radial-gradient(90% 75% at 100% 0%, rgba(78, 205, 196, 0.18), transparent 58%),
+    radial-gradient(80% 80% at 0% 100%, rgba(0, 122, 255, 0.13), transparent 55%),
+    linear-gradient(155deg, #0b1923 0%, #102a36 48%, #0a1620 100%);
+  border: 1px solid rgba(78, 205, 196, 0.3);
   border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .et-clock-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 20px 20px;
-  opacity: 0.45;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  opacity: 0.3;
   pointer-events: none;
+}
+
+.et-clock-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #4ecdc4 25%, #7dffe8 50%, #4ecdc4 75%, transparent);
+  opacity: 0.85;
 }
 
 .et-clock-inner {
@@ -35,25 +46,36 @@
   z-index: 1;
 }
 
+/* Top strip */
+.et-clock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .et-clock-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 16px;
-  padding: 6px 14px;
-  border: 1px solid rgba(78, 205, 196, 0.38);
+  gap: 8px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid rgba(78, 205, 196, 0.36);
   border-radius: 999px;
-  background: rgba(78, 205, 196, 0.09);
+  background: rgba(78, 205, 196, 0.1);
   color: #8ff5e8;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .et-clock-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #4ecdc4;
   box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
@@ -72,109 +94,339 @@
   }
 }
 
-.et-clock-title {
-  margin: 0 0 18px;
-  padding: 0;
-  border: 0;
-  color: #d9fbf7;
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  animation: none;
+.et-clock-zone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 4px 8px;
+  border: 1px solid rgba(78, 205, 196, 0.5);
+  border-radius: 7px;
+  background: rgba(78, 205, 196, 0.13);
+  color: #7dffe8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
 }
 
-.et-clock-title::before {
-  content: none;
+/* Calendar tile + clock */
+.et-clock-body {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.et-calendar {
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  overflow: hidden;
+  border-radius: 14px;
+  text-align: center;
+  background: linear-gradient(180deg, #fbffff 0%, #e4f3f5 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(11, 37, 48, 0.08);
+}
+
+.et-cal-head {
+  display: block;
+  padding: 7px 4px;
+  background: linear-gradient(135deg, #12a6a0 0%, #0b7f86 100%);
+  color: #effffd;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.et-cal-day {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0 0;
+  color: #0b2530;
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.et-cal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 2px 8px;
+  color: #2f5d6b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.et-cal-foot span + span {
+  color: #7096a2;
+  font-weight: 700;
+}
+
+.et-cal-foot span + span::before {
+  content: "\00b7";
+  margin-right: 4px;
+  color: #8bb0ba;
+}
+
+.et-clock-time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
 .et-clock-display {
   display: flex;
   align-items: baseline;
-  justify-content: center;
-  gap: clamp(6px, 1.4vw, 14px);
   flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .et-clock-hms {
-  color: #ffffff;
-  font-size: clamp(2.7rem, 9vw, 6.6rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(1.7rem, 6.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  text-shadow: 0 0 22px rgba(78, 205, 196, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
 .et-clock-ampm {
   color: #7dffe8;
-  font-size: clamp(1rem, 2.6vw, 1.9rem);
+  font-size: clamp(0.7rem, 1.8vw, 0.95rem);
   font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.et-clock-zone {
-  padding: 4px 10px;
-  border: 1px solid rgba(78, 205, 196, 0.5);
-  border-radius: 6px;
-  background: rgba(78, 205, 196, 0.12);
-  color: #7dffe8;
-  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
-  font-weight: 800;
+  line-height: 1;
   letter-spacing: 0.1em;
 }
 
 .et-clock-date {
-  margin: 18px 0 0;
-  color: #e3f4f4;
-  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  display: block;
+  margin-top: 8px;
+  color: #d5e9ef;
+  font-size: clamp(0.68rem, 1.7vw, 0.84rem);
   font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.01em;
 }
 
+/* Footer chips */
 .et-clock-meta {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .et-clock-meta span {
-  padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
   color: #a9c8ce;
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
+#et-clock-abbr {
+  color: #7dffe8;
+  border-color: rgba(78, 205, 196, 0.32);
+  background: rgba(78, 205, 196, 0.1);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+#et-clock-day {
+  flex: 1 1 100%;
+  text-align: center;
+  color: #93aeb8;
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Compact variant in the desktop sidebar */
+.sidebar .et-clock-section {
+  margin: 22px 0 2px;
+  padding: 0;
+  max-width: none;
+}
+
+.sidebar .et-clock-card {
+  padding: 13px 12px 12px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar .et-clock-card::after {
+  left: 14px;
+  right: 14px;
+}
+
+.sidebar .et-clock-top {
+  margin-bottom: 11px;
+  gap: 6px;
+}
+
+.sidebar .et-clock-kicker {
+  padding: 4px 8px;
+  gap: 5px;
+  font-size: 0.54rem;
+  letter-spacing: 0.09em;
+}
+
+.sidebar .et-clock-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar .et-clock-zone {
+  min-width: 28px;
+  padding: 3px 6px;
+  font-size: 0.58rem;
+}
+
+.sidebar .et-clock-body {
+  grid-template-columns: clamp(54px, 6vw, 76px) minmax(0, 1fr);
+  gap: clamp(7px, 0.9vw, 11px);
+}
+
+.sidebar .et-calendar {
+  min-height: 104px;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+}
+
+.sidebar .et-cal-head {
+  padding: 5px 2px;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+}
+
+.sidebar .et-cal-day {
+  font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+}
+
+.sidebar .et-cal-foot {
+  gap: 3px;
+  padding-bottom: 6px;
+  font-size: 0.52rem;
+  letter-spacing: 0.04em;
+}
+
+.sidebar .et-clock-display {
+  gap: 3px 5px;
+}
+
+.sidebar .et-clock-hms {
+  font-size: clamp(0.98rem, 1.8vw, 1.38rem);
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 14px rgba(78, 205, 196, 0.25), 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.sidebar .et-clock-ampm {
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+}
+
+.sidebar .et-clock-date {
+  margin-top: 7px;
+  font-size: clamp(0.58rem, 0.72vw, 0.68rem);
+  line-height: 1.35;
+}
+
+.sidebar .et-clock-meta {
+  margin-top: 11px;
+  padding-top: 9px;
+  gap: 4px;
+}
+
+.sidebar .et-clock-meta span {
+  padding: 3px 6px;
+  font-size: 0.54rem;
+}
+
+.sidebar #et-clock-day {
+  padding: 3px 5px;
+  font-size: 0.52rem;
+}
+
+/* Full-width variant in the mobile/tablet slot above the footer */
+@media (max-width: 900px) {
   .et-clock-section {
-    padding: 0 20px;
-  }
-
-  .et-clock-card {
-    border-radius: 14px;
-  }
-
-  .et-clock-display {
-    gap: 8px;
+    margin: 6px auto 26px;
+    padding: 0 14px;
   }
 }
 
-@media (max-width: 420px) {
-  .et-clock-hms {
-    font-size: clamp(2.35rem, 13vw, 3.2rem);
+@media (max-width: 600px) {
+  .et-clock-section {
+    padding: 0 12px;
   }
 
-  .et-clock-meta span {
-    font-size: 0.72rem;
-    padding: 5px 10px;
+  .et-clock-card {
+    padding: 16px 14px 14px;
+    border-radius: 16px;
+  }
+
+  .et-clock-card::after {
+    left: 16px;
+    right: 16px;
+  }
+
+  .et-clock-body {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .et-calendar {
+    min-height: 108px;
+    border-radius: 12px;
+  }
+
+  .et-cal-head {
+    padding: 6px 2px;
+    font-size: 0.6rem;
+  }
+
+  .et-cal-day {
+    font-size: 2.4rem;
+  }
+
+  .et-cal-foot {
+    padding-bottom: 7px;
+    font-size: 0.58rem;
+  }
+
+  .et-clock-hms {
+    font-size: clamp(1.6rem, 8vw, 2.15rem);
+  }
+
+  .et-clock-date {
+    font-size: 0.68rem;
   }
 }
 

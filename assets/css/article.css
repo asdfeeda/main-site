@@ -629,3 +629,77 @@
     margin-inline: 0;
   }
 }
+
+/* ==========================================================================
+   Homepage article cloned from the source site (index.html only)
+   Mirrors the source site's sidebar article styling: index.css + watch.css.
+   Scoped to .home-article-box / .home-source-article so other pages that
+   use .seo-box are unaffected.
+   ========================================================================== */
+
+.seo-box.home-article-box {
+  background: #1a1a1a;
+  padding: 20px;
+  margin: 30px auto;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  max-width: 100%;
+}
+
+.seo-content .home-source-article {
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: normal;
+  overflow-wrap: normal;
+}
+
+.seo-content .home-source-article h2 {
+  position: relative;
+  margin: 30px 0 10px;
+  padding: 0 0 5px 28px;
+  border: 0;
+  border-bottom: 1px solid #aaa;
+  color: #4ecdc4;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+}
+
+.seo-content .home-source-article h3 {
+  margin: 0 0 1em;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+}
+
+.seo-content .home-source-article p {
+  margin: 1em 0;
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.seo-content .home-source-article ul,
+.seo-content .home-source-article ol {
+  margin: 1em 0;
+  padding: 0 0 0 40px;
+  list-style-position: outside;
+}
+
+.seo-content .home-source-article ul {
+  list-style-type: disc;
+}
+
+.seo-content .home-source-article ol {
+  list-style-type: decimal;
+}
+
+.seo-content .home-source-article li {
+  margin: 0;
+  color: #fff;
+}

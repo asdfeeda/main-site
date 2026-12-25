@@ -172,3 +172,7 @@
   .legal-page .legal-toc ol { columns: 1; }
   .legal-contact-grid { grid-template-columns: 1fr; }
 }
+
+/* Pages cloned from the source site's legal template (contact, dmca, privacy-policy) */
+body.source-clone { font-family: 'Inter', sans-serif; }
+body.source-clone .seo-box { max-width: 900px; }
